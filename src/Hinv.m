@@ -24,7 +24,7 @@ end
 % Inward propagation of the bias force, foreach body, along the
 % ancestors chain until the base.
 
-for i = model.NB:-1:1
+for i = model.NB:-1:2
   j = i;
   pIn = T{i};
   while model.parent(j) > 0
