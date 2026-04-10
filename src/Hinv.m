@@ -32,7 +32,6 @@ for i = model.NB:-1:2
 
     pIn     = Xup{j}' * pIn;          % bias wrench in parent ('a') coordinates
     Hi(a,i) = - m{a} * S{a}' * pIn;   % h_{a<-i}
-    Hi(i,a) = Hi(a,i);
     aux     = -S{a} * Hi(a,i);        % = Φ_a N_{a<-k} T_k
     pIn     = pIn + IA{a} * -aux;     %    pIn = N{a} * pIn;
 
@@ -40,7 +39,7 @@ for i = model.NB:-1:2
   end
   acc{1}{i} = aux;
 end
-
+Hi(2:end,1) = Hi(1,2:end)';
 
 % The "bouncing feedback".
 % Start from bodies at depth 2 (bodies at depth 1 are connected to the base),
